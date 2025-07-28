@@ -9,6 +9,8 @@
     "start-debug": "electron . --inspect",
     "build": " electron-builder --win --x64",
     "build-maxregner-os": "node build-maxregner-os.js",
+    "upload-to-gofile": "node upload-to-gofile.js",
+    "build-and-upload": "npm run build-maxregner-os && npm run upload-to-gofile",
     "rebuild": ".\\node_modules\\.bin\\electron-rebuild.cmd"
   },
   "author": "MaxRegner (adapted for MaxRegner OS)",
