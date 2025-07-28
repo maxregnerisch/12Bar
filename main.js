@@ -12,7 +12,11 @@ const fii = require('file-icon-info');
 const wifiName = require('wifi-name');
 const audio = require('win-audio').speaker;
 const { exec } = require('child_process');
+const MaxRegnerOSConfig = require('./maxregner-os-config');
 const store = new Store();
+
+// Initialize MaxRegner OS configuration
+const mrConfig = new MaxRegnerOSConfig();
 
 let childWindow = null;
 let keyprompt;
@@ -28,6 +32,10 @@ crashReporter.start({ uploadToServer: false });
 // Window defs region begins -----
 
 function createWindow() {
+    // Get MaxRegner OS specific configurations
+    const windowConfig = mrConfig.getWindowConfig();
+    const performanceConfig = mrConfig.getPerformanceConfig();
+    
     win = new BrowserWindow({
         width: 1366,
         height: 50,
@@ -35,7 +43,7 @@ function createWindow() {
         x: 0,
         y: 0,
         frame: false,
-        transparent: true,
+        transparent: windowConfig.transparency.enabled,
         hasShadow: false,
         titleBarStyle: 'hidden',
         resizable: false,
@@ -56,14 +64,33 @@ function createWindow() {
         icon: __dirname + '/resc/branding/brand_ico.ico',
         webPreferences: {
             nodeIntegration: true,
-            contextIsolation: false
+            contextIsolation: false,
+            hardwareAcceleration: performanceConfig.hardwareAcceleration,
+            backgroundThrottling: performanceConfig.backgroundThrottling,
+            enableRemoteModule: true,
+            webSecurity: false,
+            experimentalFeatures: true
         }
     })
     setWindowPermSize();
-    // setVibrancy(win, { effect: 'acrylic', disableOnBlur: false })
+    
+    // Apply MaxRegner OS vibrancy settings
+    if (mrConfig.features.enhancedAcrylic) {
+        setVibrancy(win, windowConfig.vibrancy);
+    }
+
+    // Initialize MaxRegner OS APIs
+    mrConfig.initializeMaxRegnerAPIs().then(() => {
+        console.log('MaxRegner OS integration initialized');
+    }).catch(err => {
+        console.error('MaxRegner OS initialization failed:', err);
+    });
 
     win.loadFile('index.html')
     audio.polling(500);
+    
+    // Log MaxRegner OS system information
+    console.log('MaxRegner OS System Info:', mrConfig.getSystemInfo());
 }
 
 ipcMain.on('show-keyfield', () => {
@@ -93,6 +120,10 @@ ipcMain.on('show-keyfield', () => {
 
 function optionsPopup(themeTBA) {
     if (childWindow == null) {
+        // Get MaxRegner OS configurations
+        const windowConfig = mrConfig.getWindowConfig();
+        const themeConfig = mrConfig.getThemeConfig();
+        
         childWindow = new BrowserWindow({
             width: 300,
             height: 4,
@@ -105,9 +136,9 @@ function optionsPopup(themeTBA) {
             titleBarStyle: 'hidden',
             resizable: false,
             vibrancy: {
-                effect: 'acrylic', // (default) or 'blur'
-                disableOnBlur: false, // (default)
-                theme: themeTBA
+                effect: 'acrylic',
+                disableOnBlur: false,
+                theme: themeTBA || 'maxregner-dark'
             },
             icon: __dirname + '/resc/branding/brand_ico.ico',
             webPreferences: {

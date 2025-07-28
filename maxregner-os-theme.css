@@ -1,0 +1,349 @@
+/**
+ * MaxRegner OS Theme Styles
+ * Enhanced UI components for MaxRegner OS integration
+ */
+
+:root {
+    /* MaxRegner OS Color Palette */
+    --mr-primary: #0078d4;
+    --mr-secondary: #106ebe;
+    --mr-accent: #0099ff;
+    --mr-background: #1e1e1e;
+    --mr-surface: #2d2d2d;
+    --mr-text: #ffffff;
+    --mr-text-secondary: #cccccc;
+    --mr-border: #404040;
+    --mr-shadow: rgba(0, 0, 0, 0.3);
+    --mr-gradient: linear-gradient(135deg, #0078d4, #106ebe);
+    --mr-blur: blur(20px);
+    --mr-border-radius: 8px;
+    
+    /* MaxRegner OS Animation Variables */
+    --mr-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --mr-transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --mr-transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* MaxRegner OS Enhanced Topbar */
+.mr-topbar {
+    background: var(--mr-gradient);
+    backdrop-filter: var(--mr-blur);
+    -webkit-backdrop-filter: var(--mr-blur);
+    border-bottom: 1px solid var(--mr-border);
+    box-shadow: 0 2px 10px var(--mr-shadow);
+    transition: all var(--mr-transition-normal);
+}
+
+.mr-topbar:hover {
+    box-shadow: 0 4px 20px var(--mr-shadow);
+    transform: translateY(-1px);
+}
+
+/* MaxRegner OS Button Styles */
+.mr-button {
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-border);
+    border-radius: var(--mr-border-radius);
+    color: var(--mr-text);
+    padding: 8px 16px;
+    transition: all var(--mr-transition-fast);
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 500;
+}
+
+.mr-button:hover {
+    background: var(--mr-primary);
+    border-color: var(--mr-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--mr-shadow);
+}
+
+.mr-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px var(--mr-shadow);
+}
+
+/* MaxRegner OS Icon Styles */
+.mr-icon {
+    filter: drop-shadow(0 2px 4px var(--mr-shadow));
+    transition: all var(--mr-transition-fast);
+}
+
+.mr-icon:hover {
+    filter: drop-shadow(0 4px 8px var(--mr-shadow));
+    transform: scale(1.1);
+}
+
+/* MaxRegner OS Window Controls */
+.mr-window-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+}
+
+.mr-window-control {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all var(--mr-transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mr-window-control.minimize {
+    background: #ffc107;
+}
+
+.mr-window-control.maximize {
+    background: #28a745;
+}
+
+.mr-window-control.close {
+    background: #dc3545;
+}
+
+.mr-window-control:hover {
+    transform: scale(1.2);
+    box-shadow: 0 2px 8px var(--mr-shadow);
+}
+
+/* MaxRegner OS Popup Styles */
+.mr-popup {
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-border);
+    border-radius: var(--mr-border-radius);
+    backdrop-filter: var(--mr-blur);
+    -webkit-backdrop-filter: var(--mr-blur);
+    box-shadow: 0 8px 32px var(--mr-shadow);
+    animation: mrFadeIn var(--mr-transition-normal);
+}
+
+/* MaxRegner OS Animations */
+@keyframes mrFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes mrSlideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes mrPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* MaxRegner OS Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--mr-background);
+    border-radius: var(--mr-border-radius);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mr-primary);
+    border-radius: var(--mr-border-radius);
+    transition: background var(--mr-transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mr-accent);
+}
+
+/* MaxRegner OS Text Styles */
+.mr-text {
+    color: var(--mr-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.mr-text-secondary {
+    color: var(--mr-text-secondary);
+}
+
+.mr-text-bold {
+    font-weight: 600;
+}
+
+/* MaxRegner OS Input Styles */
+.mr-input {
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-border);
+    border-radius: var(--mr-border-radius);
+    color: var(--mr-text);
+    padding: 8px 12px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all var(--mr-transition-fast);
+}
+
+.mr-input:focus {
+    border-color: var(--mr-primary);
+    box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.3);
+    outline: none;
+}
+
+/* MaxRegner OS Card Styles */
+.mr-card {
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-border);
+    border-radius: var(--mr-border-radius);
+    padding: 16px;
+    box-shadow: 0 2px 8px var(--mr-shadow);
+    transition: all var(--mr-transition-normal);
+}
+
+.mr-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px var(--mr-shadow);
+}
+
+/* MaxRegner OS Notification Styles */
+.mr-notification {
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-border);
+    border-left: 4px solid var(--mr-primary);
+    border-radius: var(--mr-border-radius);
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px var(--mr-shadow);
+    animation: mrSlideIn var(--mr-transition-normal);
+}
+
+.mr-notification.success {
+    border-left-color: #28a745;
+}
+
+.mr-notification.warning {
+    border-left-color: #ffc107;
+}
+
+.mr-notification.error {
+    border-left-color: #dc3545;
+}
+
+/* MaxRegner OS Loading Spinner */
+.mr-spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--mr-border);
+    border-top: 2px solid var(--mr-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* MaxRegner OS Responsive Design */
+@media (max-width: 768px) {
+    .mr-topbar {
+        height: 40px;
+    }
+    
+    .mr-button {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+    
+    .mr-window-control {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* MaxRegner OS High DPI Support */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .mr-icon {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* MaxRegner OS Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --mr-background: #0d1117;
+        --mr-surface: #161b22;
+        --mr-border: #30363d;
+        --mr-shadow: rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* MaxRegner OS Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* MaxRegner OS Focus Styles */
+.mr-focusable:focus {
+    outline: 2px solid var(--mr-primary);
+    outline-offset: 2px;
+}
+
+/* MaxRegner OS Utility Classes */
+.mr-hidden {
+    display: none !important;
+}
+
+.mr-visible {
+    display: block !important;
+}
+
+.mr-flex {
+    display: flex;
+}
+
+.mr-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mr-text-center {
+    text-align: center;
+}
+
+.mr-full-width {
+    width: 100%;
+}
+
+.mr-full-height {
+    height: 100%;
+}
+
+.mr-no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
