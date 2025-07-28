@@ -1,16 +1,19 @@
 {
-  "name": "12bar",
-  "version": "0.2.0",
-  "description": "An Electron-based replica of the leaked Windows 12 topchrome UI.",
+  "name": "12bar-maxregner-os",
+  "version": "1.0.0",
+  "description": "Windows MaxRegner OS topchrome experience - Advanced UI for MaxRegner OS.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "start-with-warnings": "electron . --trace-warnings",
     "start-debug": "electron . --inspect",
     "build": " electron-builder --win --x64",
+    "build-maxregner-os": "node build-maxregner-os.js",
+    "upload-to-gofile": "node upload-to-gofile.js",
+    "build-and-upload": "npm run build-maxregner-os && npm run upload-to-gofile",
     "rebuild": ".\\node_modules\\.bin\\electron-rebuild.cmd"
   },
-  "author": "Futur3Sn0w",
+  "author": "MaxRegner (adapted for MaxRegner OS)",
   "license": "ISC",
   "devDependencies": {
     "electron": "^26.2.1",
@@ -39,7 +42,22 @@
       "output": "../build"
     },
     "win": {
-      "icon": "resc/branding/brand_png.png"
-    }
+      "icon": "resc/branding/brand_png.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "12Bar MaxRegner OS"
+    },
+    "productName": "12Bar MaxRegner OS",
+    "appId": "com.maxregner.12bar-maxregner-os"
   }
 }

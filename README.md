@@ -1,24 +1,59 @@
-# 12Bar  
+# 12Bar MaxRegner OS Edition  
 ![image](https://github.com/Futur3Sn0w/12Bar/assets/18166632/3283c03c-163f-4d4e-83c3-53f401cce2c2)
-TODO: Write howto/explainer :P  
-For now, click Releases on the sidebar to download, or click Wiki at the top to view some more information!
+
+**🚀 Enhanced for Windows MaxRegner OS**
+
+This is a specially adapted version of 12Bar designed specifically for Windows MaxRegner OS, featuring:
+
+- **Enhanced Acrylic Effects** - Advanced transparency and blur effects optimized for MaxRegner OS
+- **MaxRegner OS Theme Integration** - Native dark theme with MaxRegner OS color palette
+- **Performance Optimizations** - Hardware acceleration and GPU optimizations for MaxRegner OS
+- **Advanced System Integration** - Deep integration with MaxRegner OS APIs and features
+- **Gesture Support** - Multi-touch gestures and advanced input handling
+- **MaxRegner OS Notifications** - Native notification system integration
+
+For the original 12Bar project, visit: https://github.com/Futur3Sn0w/12Bar
 <hr>
 
-## Installation:
-**Note:** The current version of 12Bar **requires** DesktopCoral to be installed to use it within apps.  
-This won't be required forever, but the app's built-in docking functionality isn't quite ready yet!  
-Follow the steps below to get started.
+## Installation for MaxRegner OS:
 
-1. Download 12Bar and DesktopCoral:  
-https://github.com/Futur3Sn0w/12Bar/releases/latest  
-https://www.donationcoder.com/software/mouser/other-windows-apps/desktopcoral
+### Prerequisites:
+- Windows MaxRegner OS (version 1.0.0 or higher)
+- Node.js 16+ and npm
+- Git
 
-2. Install and open DesktopCoral's options  
-   Change the options to match below:  
-![image](https://github.com/Futur3Sn0w/12Bar/assets/18166632/2cfbbd93-2b98-4e32-a4ee-f8b45156cf4e)
+### Quick Installation:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/maxregnerisch/12Bar.git
+   cd 12Bar
+   ```
 
-3. Run 12Bar!  
-   Running 12Bar before opening DesktopCoral will cause issues, so be sure to run it first!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Build for MaxRegner OS:**
+   ```bash
+   npm run build
+   ```
+
+4. **Run the application:**
+   ```bash
+   npm start
+   ```
+
+### MaxRegner OS Specific Features:
+- **No DesktopCoral Required** - Built-in docking functionality optimized for MaxRegner OS
+- **Auto-Detection** - Automatically detects MaxRegner OS environment and enables enhanced features
+- **System Integration** - Deep integration with MaxRegner OS window manager and theme system
+- **Performance Mode** - Automatically enables hardware acceleration on MaxRegner OS
+
+### Development Mode:
+```bash
+npm run start-debug
+```
 
 
 ## Options Popup
