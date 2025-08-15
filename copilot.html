@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 12 Copilot</title>
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="arm64.css">
+    <link rel="stylesheet" href="copilot.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="copilot-container">
+        <div class="copilot-header">
+            <div class="copilot-logo">
+                <img src="resc/imgs/copilot.svg" alt="Copilot Logo">
+                <span>Copilot</span>
+            </div>
+            <div class="copilot-controls">
+                <button class="copilot-minimize" title="Minimize">—</button>
+                <button class="copilot-close" title="Close">✕</button>
+            </div>
+        </div>
+        <div class="copilot-content">
+            <div class="copilot-messages">
+                <div class="copilot-message copilot">
+                    <div class="message-avatar">
+                        <img src="resc/imgs/copilot.svg" alt="Copilot">
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm Copilot. How can I help you today?</p>
+                    </div>
+                </div>
+                <!-- Messages will be added here dynamically -->
+            </div>
+            <div class="copilot-input">
+                <textarea placeholder="Type a message..." id="copilot-prompt"></textarea>
+                <button class="copilot-send" id="copilot-send">
+                    <span class="send-icon">↑</span>
+                </button>
+                <button class="copilot-voice" id="copilot-voice">
+                    <span class="voice-icon">🎤</span>
+                </button>
+            </div>
+        </div>
+        <div class="copilot-footer">
+            <div class="copilot-suggestions">
+                <button class="suggestion-chip">What can you do?</button>
+                <button class="suggestion-chip">Tell me about Windows 12</button>
+                <button class="suggestion-chip">Help me with my device</button>
+            </div>
+            <div class="copilot-status">
+                <span class="status-text">Optimized for ARM64</span>
+                <span class="status-indicator"></span>
+            </div>
+        </div>
+    </div>
+    <script src="copilot.js"></script>
+</body>
+</html>
+

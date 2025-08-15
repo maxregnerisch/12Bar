@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Monitor</title>
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="arm64.css">
+    <link rel="stylesheet" href="performance.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="performance-container">
+        <div class="performance-header">
+            <div class="performance-title">
+                <img src="resc/imgs/performance.svg" alt="Performance">
+                <span>Performance Monitor</span>
+            </div>
+            <div class="performance-controls">
+                <button class="performance-minimize" title="Minimize">—</button>
+                <button class="performance-close" title="Close">✕</button>
+            </div>
+        </div>
+        
+        <div class="performance-content">
+            <div class="performance-summary">
+                <div class="summary-item">
+                    <div class="summary-icon cpu-icon"></div>
+                    <div class="summary-details">
+                        <div class="summary-title">CPU Usage</div>
+                        <div class="summary-value cpu-usage-value">0%</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon memory-icon"></div>
+                    <div class="summary-details">
+                        <div class="summary-title">Memory Usage</div>
+                        <div class="summary-value memory-usage-value">0%</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon battery-icon"></div>
+                    <div class="summary-details">
+                        <div class="summary-title">Battery</div>
+                        <div class="summary-value battery-level-value">0%</div>
+                        <div class="summary-subtitle battery-status">Unknown</div>
+                    </div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-icon thermal-icon"></div>
+                    <div class="summary-details">
+                        <div class="summary-title">Thermal State</div>
+                        <div class="summary-value thermal-state-value">Normal</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="performance-charts">
+                <div class="chart-container">
+                    <div class="chart-title">CPU Usage History</div>
+                    <div class="chart cpu-usage-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">Memory Usage History</div>
+                    <div class="chart memory-usage-chart"></div>
+                </div>
+            </div>
+            
+            <div class="performance-modes">
+                <div class="modes-title">Performance Mode</div>
+                <div class="modes-value performance-mode-value">Balanced</div>
+                <div class="modes-options">
+                    <button class="mode-option" data-mode="power-saving">
+                        <div class="mode-icon power-saving-icon"></div>
+                        <div class="mode-details">
+                            <div class="mode-name">Power Saving</div>
+                            <div class="mode-description">Maximize battery life</div>
+                        </div>
+                    </button>
+                    <button class="mode-option active" data-mode="balanced">
+                        <div class="mode-icon balanced-icon"></div>
+                        <div class="mode-details">
+                            <div class="mode-name">Balanced</div>
+                            <div class="mode-description">Optimal performance and battery</div>
+                        </div>
+                    </button>
+                    <button class="mode-option" data-mode="performance">
+                        <div class="mode-icon performance-icon"></div>
+                        <div class="mode-details">
+                            <div class="mode-name">Performance</div>
+                            <div class="mode-description">Maximum performance</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="device-info">
+                <div class="device-info-title">Device Information</div>
+                <div class="device-info-items">
+                    <div class="device-info-item">
+                        <div class="info-label">Architecture</div>
+                        <div class="info-value architecture-value">ARM64</div>
+                    </div>
+                    <div class="device-info-item">
+                        <div class="info-label">Processor</div>
+                        <div class="info-value processor-value">Unknown</div>
+                    </div>
+                    <div class="device-info-item">
+                        <div class="info-label">Cores</div>
+                        <div class="info-value cores-value">Unknown</div>
+                    </div>
+                    <div class="device-info-item">
+                        <div class="info-label">Form Factor</div>
+                        <div class="info-value form-factor-value">Unknown</div>
+                    </div>
+                    <div class="device-info-item">
+                        <div class="info-label">Windows Version</div>
+                        <div class="info-value windows-version-value">Unknown</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="performance-footer">
+            <div class="footer-status">
+                <span class="status-text">Optimized for ARM64</span>
+                <span class="status-indicator"></span>
+            </div>
+            <button class="apply-button">Apply Recommended Settings</button>
+        </div>
+    </div>
+    
+    <script src="performance.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize performance monitoring
+            const performanceMonitor = require('./performance.js');
+            performanceMonitor.initialize();
+            
+            // Check if we're in dark mode
+            const themePreference = localStorage.getItem('themePreference');
+            if (themePreference === 'dark-theme') {
+                $('body').addClass('dark-theme');
+            } else {
+                $('body').addClass('light-theme');
+            }
+            
+            // Handle performance mode selection
+            $('.mode-option').on('click', function() {
+                const mode = $(this).data('mode');
+                $('.mode-option').removeClass('active');
+                $(this).addClass('active');
+                performanceMonitor.setPerformanceMode(mode);
+            });
+            
+            // Handle window controls
+            $('.performance-minimize').on('click', function() {
+                ipcRenderer.send('minimize-performance');
+            });
+            
+            $('.performance-close').on('click', function() {
+                ipcRenderer.send('close-performance');
+            });
+            
+            // Handle apply recommended settings button
+            $('.apply-button').on('click', function() {
+                // Get current battery level and thermal state
+                const batteryLevel = performanceMonitor.getBatteryLevel();
+                const thermalState = performanceMonitor.getThermalState();
+                
+                // Determine recommended mode
+                let recommendedMode = 'balanced';
+                
+                if (batteryLevel < 20 && !performanceMonitor.getBatteryCharging()) {
+                    recommendedMode = 'power-saving';
+                } else if (thermalState === 'hot') {
+                    recommendedMode = 'power-saving';
+                } else if (batteryLevel > 80 || performanceMonitor.getBatteryCharging()) {
+                    recommendedMode = 'performance';
+                }
+                
+                // Apply recommended mode
+                $('.mode-option').removeClass('active');
+                $(`.mode-option[data-mode="${recommendedMode}"]`).addClass('active');
+                performanceMonitor.setPerformanceMode(recommendedMode);
+            });
+            
+            // Get device information
+            const { ipcRenderer } = require('electron');
+            
+            ipcRenderer.on('device-info', (_event, info) => {
+                if (info) {
+                    $('.architecture-value').text(info.arch.toUpperCase());
+                    $('.windows-version-value').text(`Windows ${info.osVersion}`);
+                }
+            });
+            
+            ipcRenderer.on('device-form-factor', (_event, formFactor) => {
+                if (formFactor) {
+                    $('.form-factor-value').text(formFactor.charAt(0).toUpperCase() + formFactor.slice(1));
+                }
+            });
+            
+            ipcRenderer.on('arm64-processor-details', (_event, details) => {
+                if (details) {
+                    $('.processor-value').text(details.Name || 'Unknown');
+                    $('.cores-value').text(details.NumberOfCores || 'Unknown');
+                }
+            });
+            
+            // Request device information
+            ipcRenderer.send('get-device-info');
+            ipcRenderer.send('get-device-form-factor');
+            ipcRenderer.send('get-arm64-processor-details');
+        });
+    </script>
+</body>
+</html>
+
