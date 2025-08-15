@@ -1,14 +1,17 @@
 {
   "name": "12bar",
-  "version": "0.2.0",
-  "description": "An Electron-based replica of the leaked Windows 12 topchrome UI.",
+  "version": "0.4.0",
+  "description": "An Electron-based replica of the Windows 12 topchrome UI with enhanced ARM64 support, performance monitoring, and Windows 12 Copilot integration.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "start-with-warnings": "electron . --trace-warnings",
     "start-debug": "electron . --inspect",
-    "build": " electron-builder --win --x64",
-    "rebuild": ".\\node_modules\\.bin\\electron-rebuild.cmd"
+    "build": "electron-builder --win --x64",
+    "build:arm64": "electron-builder --win --arm64",
+    "build:all": "electron-builder --win --x64 --arm64",
+    "rebuild": ".\\node_modules\\.bin\\electron-rebuild.cmd",
+    "rebuild:arm64": ".\\node_modules\\.bin\\electron-rebuild.cmd --arch=arm64"
   },
   "author": "Futur3Sn0w",
   "license": "ISC",
@@ -39,7 +42,24 @@
       "output": "../build"
     },
     "win": {
-      "icon": "resc/branding/brand_png.png"
-    }
+      "icon": "resc/branding/brand_png.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64", "arm64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
   }
 }

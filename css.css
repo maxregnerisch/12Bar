@@ -481,3 +481,17 @@ body[popup] {
     transition: .2s;
     width: 25px;
 }
+
+.left .performance-monitor {
+    display: flex;
+    padding: 0 8px;
+}
+
+.left .performance-monitor:active img {
+    transform: scale(.8);
+}
+
+.left .performance-monitor img {
+    transition: .2s;
+    width: 25px;
+}

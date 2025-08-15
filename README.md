@@ -1,27 +1,125 @@
-# 12Bar  
-![image](https://github.com/Futur3Sn0w/12Bar/assets/18166632/3283c03c-163f-4d4e-83c3-53f401cce2c2)
-TODO: Write howto/explainer :P  
-For now, click Releases on the sidebar to download, or click Wiki at the top to view some more information!
-<hr>
+# 12Bar - Windows 12 TopChrome Experience
 
-## Installation:
-**Note:** The current version of 12Bar **requires** DesktopCoral to be installed to use it within apps.  
-This won't be required forever, but the app's built-in docking functionality isn't quite ready yet!  
-Follow the steps below to get started.
+An Electron-based replica of the Windows 12 topChrome UI with enhanced ARM64 support, performance monitoring, and Windows 12 Copilot integration.
 
-1. Download 12Bar and DesktopCoral:  
-https://github.com/Futur3Sn0w/12Bar/releases/latest  
-https://www.donationcoder.com/software/mouser/other-windows-apps/desktopcoral
+## Features
 
-2. Install and open DesktopCoral's options  
-   Change the options to match below:  
-![image](https://github.com/Futur3Sn0w/12Bar/assets/18166632/2cfbbd93-2b98-4e32-a4ee-f8b45156cf4e)
+### Core Features
+- Windows 12-style top bar UI
+- Dark and light theme support
+- Quick access to system functions
+- Customizable appearance
 
-3. Run 12Bar!  
-   Running 12Bar before opening DesktopCoral will cause issues, so be sure to run it first!
+### ARM64 Enhancements
+- Optimized performance for ARM64 devices
+- Adaptive UI based on device form factor
+- Power management optimizations
+- Thermal management
+- Touch-optimized interface for tablets and convertibles
 
+### Windows 12 Copilot Integration
+- AI assistant interface
+- Voice input support
+- Contextual suggestions
+- ARM64-optimized performance
 
-## Options Popup
-You can change options within 12Bar or exit it from the options popup, which you can open at any time from the tray icon!  
-Double-click it to jump to settings, or right click for more options.  
-![image](https://github.com/Futur3Sn0w/12Bar/assets/18166632/ee53d36f-fda4-48e4-ae28-938a581e6902)
+### Performance Monitoring
+- Real-time CPU and memory usage tracking
+- Battery status monitoring
+- Thermal state monitoring
+- Performance mode selection (Power Saving, Balanced, Performance)
+- Automatic optimization based on device state
+
+## System Requirements
+
+- Windows 10/11/12
+- x64 or ARM64 processor
+- 4GB RAM
+- 100MB disk space
+
+## Installation
+
+### For x64 Systems
+```
+npm run build
+```
+
+### For ARM64 Systems
+```
+npm run build:arm64
+```
+
+### For Both Architectures
+```
+npm run build:all
+```
+
+## Development
+
+### Setup
+```
+npm install
+```
+
+### Running
+```
+npm start
+```
+
+### Debugging
+```
+npm run start-debug
+```
+
+### Rebuilding Native Modules
+For x64:
+```
+npm run rebuild
+```
+
+For ARM64:
+```
+npm run rebuild:arm64
+```
+
+## ARM64-Specific Features
+
+### Device Detection
+The application automatically detects ARM64 devices and applies optimizations specifically designed for these processors.
+
+### Form Factor Detection
+Detects the device form factor (desktop, laptop, tablet, convertible, detachable) and adjusts the UI accordingly:
+- Larger touch targets for tablets and detachables
+- Optimized layouts for different screen sizes
+- Adaptive UI based on device orientation
+
+### Performance Modes
+Three performance modes are available:
+1. **Power Saving**: Maximizes battery life by reducing animations, disabling background blur, and lowering refresh rate
+2. **Balanced**: Optimal balance between performance and battery life
+3. **Performance**: Maximizes performance with full animations and effects
+
+### Automatic Optimization
+The application automatically adjusts settings based on:
+- Battery level and charging status
+- CPU usage and thermal state
+- Device form factor
+- Available memory
+
+## Windows 12 Copilot
+
+The integrated Windows 12 Copilot provides:
+- Natural language interaction
+- System information and control
+- Performance recommendations
+- ARM64-specific optimizations
+
+## License
+
+ISC License
+
+## Credits
+
+Created by Futur3Sn0w
+Enhanced for ARM64 by maxregnerisch
+

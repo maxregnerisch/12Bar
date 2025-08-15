@@ -1,0 +1,125 @@
+/* ARM64-specific styles for 12Bar */
+
+:root {
+    /* ARM64-specific variables */
+    --arm64-touch-target-size: 44px;
+    --arm64-touch-spacing: 8px;
+    --arm64-animation-duration: 0.2s;
+    --arm64-power-saving-opacity: 0.9;
+}
+
+/* ARM64 Device Optimizations */
+body.arm64-device {
+    /* Optimize for ARM64 devices */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Touch Optimizations */
+body.touch-optimized .frontItem,
+body.touch-optimized .search,
+body.touch-optimized .profileBtn,
+body.touch-optimized .timeDate {
+    min-height: var(--arm64-touch-target-size);
+    min-width: var(--arm64-touch-target-size);
+    padding: var(--arm64-touch-spacing);
+}
+
+body.touch-optimized .search.touch-friendly {
+    height: 40px;
+}
+
+body.touch-optimized .profileBtn.touch-friendly {
+    width: 40px;
+    height: 40px;
+}
+
+body.touch-optimized .timeDate.touch-friendly {
+    padding: 8px 12px;
+}
+
+/* Performance Optimizations */
+body.reduced-animations * {
+    transition-duration: 0.05s !important;
+    animation-duration: 0.05s !important;
+}
+
+body.no-blur .backgroundFill.enabled {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+body.power-saving {
+    opacity: var(--arm64-power-saving-opacity);
+}
+
+body.power-saving .backgroundFill.enabled {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+body.no-hardware-acceleration {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Battery Status Indicator */
+body.on-battery .batteryIcn {
+    color: #ffcc00;
+}
+
+/* Windows 12 Specific Styles */
+body.windows12 {
+    /* Windows 12 specific styles */
+}
+
+/* Form Factor Specific Styles */
+body.tablet .mainBar,
+body.detachable .mainBar {
+    height: 50px;
+}
+
+body.tablet .search,
+body.detachable .search {
+    height: 40px;
+    border-radius: 20px;
+}
+
+body.tablet .profileBtn,
+body.detachable .profileBtn {
+    width: 40px;
+    height: 40px;
+}
+
+/* Adaptive UI for different screen sizes */
+@media (max-width: 768px) {
+    body.arm64-device .main-sect.left {
+        width: 20%;
+    }
+    
+    body.arm64-device .main-sect.center {
+        width: 60%;
+    }
+    
+    body.arm64-device .main-sect.right {
+        width: 20%;
+    }
+    
+    body.arm64-device .weather {
+        display: none;
+    }
+}
+
+/* High DPI screen optimizations */
+@media (min-resolution: 200dpi) {
+    body.arm64-device {
+        font-size: 14px;
+    }
+    
+    body.arm64-device .search {
+        height: 36px;
+    }
+}
+

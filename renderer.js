@@ -52,6 +52,12 @@ $(window).on('load', function () {
     // appLblCheck();
     currentTime();
 
+    // Get device information
+    ipcRenderer.send('get-device-info');
+    ipcRenderer.send('get-device-form-factor');
+    
+    // Get performance settings
+    ipcRenderer.send('get-performance-settings');
 
     ipcRenderer.send('getVolumeLevel');
     ipcRenderer.send('getUserImage');
@@ -340,7 +346,29 @@ $('.weather').on('click', function () {
 })
 
 $('.copilot').on('click', function () {
-    ipcRenderer.send('hotKey', 'command', 'c');
+    // Get current theme
+    let themeToSend;
+    if (themePreference === 'light-theme') {
+        themeToSend = 'light';
+    } else if (themePreference === 'dark-theme') {
+        themeToSend = 'dark';
+    }
+    
+    // Show the Copilot window
+    ipcRenderer.send('show-copilot', themeToSend);
+})
+
+$('.performance-monitor').on('click', function () {
+    // Get current theme
+    let themeToSend;
+    if (themePreference === 'light-theme') {
+        themeToSend = 'light';
+    } else if (themePreference === 'dark-theme') {
+        themeToSend = 'dark';
+    }
+    
+    // Show the Performance Monitor window
+    ipcRenderer.send('show-performance', themeToSend);
 })
 
 $('.profileBtn').on('click', function () {
@@ -527,3 +555,91 @@ ipcRenderer.on('reset-app', function () {
 ipcRenderer.on('main-console-forward', (_event, errorMsg) => {
     console.log(errorMsg);
 })
+
+// ARM64-specific event handlers
+ipcRenderer.on('device-info', (_event, deviceInfo) => {
+    if (deviceInfo) {
+        // Store device info in localStorage for easy access
+        localStorage.setItem('device-info', JSON.stringify(deviceInfo));
+        
+        // Apply ARM64-specific UI adjustments
+        if (deviceInfo.isArm64) {
+            $('body').addClass('arm64-device');
+            
+            // Add Windows 12 specific classes if applicable
+            if (deviceInfo.isWin12) {
+                $('body').addClass('windows12');
+            }
+        }
+    }
+});
+
+ipcRenderer.on('device-form-factor', (_event, formFactor) => {
+    if (formFactor) {
+        // Store form factor in localStorage
+        localStorage.setItem('device-form-factor', formFactor);
+        
+        // Apply form factor specific classes
+        $('body').removeClass('desktop laptop tablet convertible detachable touchscreen-laptop');
+        $('body').addClass(formFactor);
+        
+        // Adjust UI based on form factor
+        if (formFactor === 'tablet' || formFactor === 'detachable') {
+            // Optimize for touch
+            $('body').addClass('touch-optimized');
+            $('.search').addClass('touch-friendly');
+            $('.profileBtn').addClass('touch-friendly');
+            $('.timeDate').addClass('touch-friendly');
+        }
+    }
+});
+
+ipcRenderer.on('performance-settings', (_event, settings) => {
+    if (settings) {
+        // Apply performance settings to UI
+        if (!settings.animationsEnabled) {
+            $('body').addClass('reduced-animations');
+        }
+        
+        if (!settings.backgroundBlurEnabled) {
+            $('body').addClass('no-blur');
+        }
+        
+        if (settings.powerSavingMode) {
+            $('body').addClass('power-saving');
+        }
+    }
+});
+
+ipcRenderer.on('power-source-changed', (_event, { onBattery }) => {
+    if (onBattery) {
+        $('body').addClass('on-battery');
+    } else {
+        $('body').removeClass('on-battery');
+    }
+});
+
+ipcRenderer.on('set-animations-enabled', (_event, enabled) => {
+    if (enabled) {
+        $('body').removeClass('reduced-animations');
+    } else {
+        $('body').addClass('reduced-animations');
+    }
+});
+
+ipcRenderer.on('set-background-blur', (_event, enabled) => {
+    if (enabled) {
+        $('body').removeClass('no-blur');
+    } else {
+        $('body').addClass('no-blur');
+    }
+});
+
+ipcRenderer.on('enable-power-saving', () => {
+    $('body').addClass('power-saving');
+});
+
+ipcRenderer.on('disable-hardware-acceleration', () => {
+    // Add CSS to reduce hardware-accelerated features
+    $('body').addClass('no-hardware-acceleration');
+});

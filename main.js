@@ -13,6 +13,7 @@ const wifiName = require('wifi-name');
 const audio = require('win-audio').speaker;
 const { exec } = require('child_process');
 const store = new Store();
+const arm64Utils = require('./arm64-utils');
 
 let childWindow = null;
 let keyprompt;
@@ -21,6 +22,8 @@ let volumeLevel
 let sWidth
 let mainInt
 let cwinContSize
+let copilotWindow = null;
+let performanceWindow = null;
 
 process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true';
 crashReporter.start({ uploadToServer: false });
@@ -28,6 +31,19 @@ crashReporter.start({ uploadToServer: false });
 // Window defs region begins -----
 
 function createWindow() {
+    // Get optimal window settings based on device capabilities
+    const isArm64 = arm64Utils.isARM64();
+    const isWin12 = arm64Utils.isWindows12();
+    
+    // Store device information for later use
+    store.set('device-info', {
+        isArm64,
+        isWin12,
+        osVersion: os.release(),
+        platform: os.platform(),
+        arch: os.arch()
+    });
+    
     win = new BrowserWindow({
         width: 1366,
         height: 50,
@@ -56,7 +72,10 @@ function createWindow() {
         icon: __dirname + '/resc/branding/brand_ico.ico',
         webPreferences: {
             nodeIntegration: true,
-            contextIsolation: false
+            contextIsolation: false,
+            // Optimize for ARM64 if applicable
+            enableBlinkFeatures: isArm64 ? 'CompositeAfterPaint' : '',
+            v8CacheOptions: isArm64 ? 'code' : 'bypassHeatCheck'
         }
     })
     setWindowPermSize();
@@ -64,6 +83,16 @@ function createWindow() {
 
     win.loadFile('index.html')
     audio.polling(500);
+    
+    // Apply ARM64-specific performance optimizations
+    if (isArm64) {
+        arm64Utils.getOptimalPerformanceSettings().then(settings => {
+            arm64Utils.applyPerformanceSettings(win);
+            
+            // Start monitoring system for changes that might require settings adjustments
+            arm64Utils.startSystemMonitoring(win);
+        });
+    }
 }
 
 ipcMain.on('show-keyfield', () => {
@@ -137,6 +166,126 @@ function optionsPopup(themeTBA) {
     childWindow.webContents.on("before-input-event", (event, input) => {
         childWindow.webContents.send('before-input-event', input)
     });
+}
+
+function createCopilotWindow(themeTBA) {
+    if (copilotWindow == null) {
+        // Get the primary display dimensions
+        const primaryDisplay = screen.getPrimaryDisplay();
+        const { width, height } = primaryDisplay.workAreaSize;
+        
+        // Calculate position (centered on the right side)
+        const windowWidth = 400;
+        const windowHeight = 600;
+        const xPosition = width - windowWidth - 20;
+        const yPosition = (height - windowHeight) / 2;
+        
+        copilotWindow = new BrowserWindow({
+            width: windowWidth,
+            height: windowHeight,
+            x: xPosition,
+            y: yPosition,
+            autoHideMenuBar: true,
+            skipTaskbar: false,
+            show: false,
+            alwaysOnTop: false,
+            titleBarStyle: 'hidden',
+            resizable: true,
+            minWidth: 350,
+            minHeight: 500,
+            vibrancy: {
+                effect: 'acrylic',
+                disableOnBlur: false,
+                theme: themeTBA
+            },
+            icon: __dirname + '/resc/branding/brand_ico.ico',
+            webPreferences: {
+                nodeIntegration: true,
+                contextIsolation: false,
+                // Optimize for ARM64 if applicable
+                enableBlinkFeatures: arm64Utils.isARM64() ? 'CompositeAfterPaint' : '',
+                v8CacheOptions: arm64Utils.isARM64() ? 'code' : 'bypassHeatCheck'
+            },
+        });
+        
+        copilotWindow.loadFile('copilot.html');
+        
+        copilotWindow.once('ready-to-show', () => {
+            setVibrancy(copilotWindow, { effect: 'acrylic', disableOnBlur: false, theme: themeTBA });
+            copilotWindow.show();
+            
+            // Apply ARM64-specific performance optimizations
+            if (arm64Utils.isARM64()) {
+                arm64Utils.applyPerformanceSettings(copilotWindow);
+            }
+        });
+        
+        copilotWindow.on('close', () => {
+            copilotWindow = null;
+        });
+    } else {
+        copilotWindow.show();
+    }
+}
+
+function createPerformanceWindow(themeTBA) {
+    if (performanceWindow == null) {
+        // Get the primary display dimensions
+        const primaryDisplay = screen.getPrimaryDisplay();
+        const { width, height } = primaryDisplay.workAreaSize;
+        
+        // Calculate position (centered)
+        const windowWidth = 600;
+        const windowHeight = 700;
+        const xPosition = (width - windowWidth) / 2;
+        const yPosition = (height - windowHeight) / 2;
+        
+        performanceWindow = new BrowserWindow({
+            width: windowWidth,
+            height: windowHeight,
+            x: xPosition,
+            y: yPosition,
+            autoHideMenuBar: true,
+            skipTaskbar: false,
+            show: false,
+            alwaysOnTop: false,
+            titleBarStyle: 'hidden',
+            resizable: true,
+            minWidth: 500,
+            minHeight: 600,
+            vibrancy: {
+                effect: 'acrylic',
+                disableOnBlur: false,
+                theme: themeTBA
+            },
+            icon: __dirname + '/resc/branding/brand_ico.ico',
+            webPreferences: {
+                nodeIntegration: true,
+                contextIsolation: false,
+                // Optimize for ARM64 if applicable
+                enableBlinkFeatures: arm64Utils.isARM64() ? 'CompositeAfterPaint' : '',
+                v8CacheOptions: arm64Utils.isARM64() ? 'code' : 'bypassHeatCheck'
+            },
+        });
+        
+        performanceWindow.loadFile('performance.html');
+        
+        performanceWindow.once('ready-to-show', () => {
+            setVibrancy(performanceWindow, { effect: 'acrylic', disableOnBlur: false, theme: themeTBA });
+            performanceWindow.show();
+            
+            // Apply ARM64-specific performance optimizations
+            if (arm64Utils.isARM64()) {
+                arm64Utils.applyPerformanceSettings(performanceWindow);
+            }
+        });
+        
+        performanceWindow.on('close', () => {
+            performanceWindow = null;
+        });
+    } else {
+        performanceWindow.show();
+    }
 }
 
 ipcMain.on('get-appver', (event) => {
@@ -463,6 +612,38 @@ ipcMain.on('show-popup', (_event, themeTBA) => {
     optionsPopup(themeTBA);
 });
 
+ipcMain.on('show-copilot', (_event, themeTBA) => {
+    createCopilotWindow(themeTBA);
+});
+
+ipcMain.on('minimize-copilot', () => {
+    if (copilotWindow) {
+        copilotWindow.minimize();
+    }
+});
+
+ipcMain.on('close-copilot', () => {
+    if (copilotWindow) {
+        copilotWindow.close();
+    }
+});
+
+ipcMain.on('show-performance', (_event, themeTBA) => {
+    createPerformanceWindow(themeTBA);
+});
+
+ipcMain.on('minimize-performance', () => {
+    if (performanceWindow) {
+        performanceWindow.minimize();
+    }
+});
+
+ipcMain.on('close-performance', () => {
+    if (performanceWindow) {
+        performanceWindow.close();
+    }
+});
+
 ipcMain.on('show-tray-popup', function () {
     robot.keyTap('b', ['command']);
     robot.keyTap('enter');
@@ -503,6 +684,36 @@ ipcMain.on('hotKey', (event, mod, key) => {
 ipcMain.on('exit', function () {
     app.quit(0);
 })
+
+// ARM64-specific IPC handlers
+ipcMain.on('get-device-info', (event) => {
+    const deviceInfo = store.get('device-info');
+    event.reply('device-info', deviceInfo);
+});
+
+ipcMain.on('get-performance-settings', (event) => {
+    const settings = store.get('performance-settings');
+    event.reply('performance-settings', settings);
+});
+
+ipcMain.on('update-performance-settings', (_event, newSettings) => {
+    const currentSettings = store.get('performance-settings');
+    const updatedSettings = { ...currentSettings, ...newSettings };
+    store.set('performance-settings', updatedSettings);
+    arm64Utils.applyPerformanceSettings(win);
+});
+
+ipcMain.on('get-device-form-factor', (event) => {
+    arm64Utils.getDeviceFormFactor().then(formFactor => {
+        event.reply('device-form-factor', formFactor);
+    });
+});
+
+ipcMain.on('get-arm64-processor-details', (event) => {
+    arm64Utils.getARM64ProcessorDetails().then(details => {
+        event.reply('arm64-processor-details', details);
+    });
+});
 
 // ipcMain events region begins -----
 
